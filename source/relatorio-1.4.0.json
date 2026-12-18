@@ -1,0 +1,35 @@
+{
+  "version": "1.4.0",
+  "inputs": [
+    {
+      "name": "Vértice 1.3.0",
+      "kind": "source zip",
+      "classification": "observed"
+    },
+    {
+      "name": "Prisma Estúdio 2.0",
+      "kind": "source zip",
+      "classification": "observed"
+    }
+  ],
+  "checks": {
+    "typecheck": "passed",
+    "production_build": "passed",
+    "automated_tests": {
+      "status": "passed",
+      "count": 35,
+      "files": 9
+    },
+    "browser_visual": "blocked",
+    "php_mysql": "not_executed"
+  },
+  "screenshots": [],
+  "visual_metrics": null,
+  "limitations": [
+    "No rendered browser validation",
+    "PHP/MySQL not available",
+    "Custom studio geometry and commercial values are independent of native feasibility",
+    "Resident portal is an administrative preview"
+  ],
+  "evidence": "VALIDACAO-1.4.0.md"
+}

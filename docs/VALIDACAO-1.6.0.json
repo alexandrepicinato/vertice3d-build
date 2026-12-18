@@ -1,0 +1,129 @@
+{
+  "inputs": [
+    "Vertice-Build-1.5.0-Motor-Separado-public_html(1).zip",
+    "image(20261112-230119).png"
+  ],
+  "capabilities": {
+    "typescript": true,
+    "vitest": true,
+    "three_geometry": true,
+    "php_runtime": false,
+    "browser_webgl": "blocked: Chromium socket creation is not permitted"
+  },
+  "screens": [
+    {
+      "name": "Empreendimento no mapa",
+      "reference": "user screenshot",
+      "changes": [
+        "PosteGrid default",
+        "OpenStreetMap alternative",
+        "explicit drag interactions and pointer routing",
+        "preserve camera across base changes",
+        "additional models panel"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "classification": "observed",
+      "source": "ProjectMapDialog.tsx baseline",
+      "conclusion": "OSM was hardcoded and provider selector hidden in context mode",
+      "confidence": "high"
+    },
+    {
+      "classification": "designed",
+      "conclusion": "GLB/STL import and footprint extrusion are new requested behavior"
+    }
+  ],
+  "hypotheses": [
+    {
+      "classification": "inferred",
+      "conclusion": "Overlay hit areas could interfere with map gestures; noninteractive overlay gaps now forward pointer events",
+      "confidence": "medium"
+    }
+  ],
+  "changed_files": [
+    ".vite/manifest.json",
+    "ATUALIZAR-1.6.0.md",
+    "INSTALACAO.md",
+    "LEIA-ME.md",
+    "README.md",
+    "app.html",
+    "assets/GLTFExporter-1u_p8D2Q.js",
+    "assets/GLTFExporter-CygXhCQW.js",
+    "assets/index-CFthq_lg.js",
+    "assets/index-C_gqBsm8.css",
+    "assets/index-Ix5Jo-bh.js",
+    "assets/index-r18XDnMK.css",
+    "assets/index.es-Bj4_0P2t.js",
+    "assets/index.es-CJ_ETvjF.js",
+    "assets/jspdf.es.min-C_VnQQ-p.js",
+    "assets/jspdf.es.min-ihY-a6-l.js",
+    "assets/report-BzRtmoom.js",
+    "assets/report-js3Jzv_W.js",
+    "private/core.php",
+    "private/schemas.json",
+    "source/generate-schema.mjs",
+    "source/package-lock.json",
+    "source/package.json",
+    "source/src/components/ContextMaps.tsx",
+    "source/src/components/MapModelsPanel.tsx",
+    "source/src/components/PosteGridMap.tsx",
+    "source/src/components/ProjectMapDialog.tsx",
+    "source/src/components/Scene3D.tsx",
+    "source/src/components/Studio.tsx",
+    "source/src/lib/detailed-map.ts",
+    "source/src/lib/map-models.ts",
+    "source/src/lib/model-assets.ts",
+    "source/src/lib/model.ts",
+    "source/src/lib/types.ts",
+    "source/src/style.css",
+    "source/tests/map-models.test.tsx"
+  ],
+  "visual_comparisons": [],
+  "functional_tests": [
+    {
+      "name": "TypeScript check",
+      "status": "passed"
+    },
+    {
+      "name": "Vitest regression suite plus added GLB test",
+      "count": 45,
+      "status": "passed"
+    },
+    {
+      "name": "production build including independent motors",
+      "status": "passed"
+    },
+    {
+      "name": "PHP integration and server persistence",
+      "status": "not_executed",
+      "reason": "PHP runtime unavailable"
+    },
+    {
+      "name": "browser drag and WebGL screenshots",
+      "status": "blocked",
+      "reason": "Chromium could not create process singleton socket: Operation not permitted"
+    }
+  ],
+  "iterations": [
+    "Implemented map controls and persistent models",
+    "Passed 44 regression tests, then added and passed GLB fixture test"
+  ],
+  "acceptance_criteria": [
+    "PosteGrid is first and default in requested dialog",
+    "OSM can be selected in header",
+    "Pan explicitly enabled with camera preserved during source changes",
+    "GLB and STL can be imported and volume footprints drawn",
+    "Model transforms are retained in scenario JSON and rendered by shared study model"
+  ],
+  "residual_differences": [],
+  "limitations": [
+    "Actual map-service availability and GPU rendering were not visually verified",
+    "No new models in independent motor.php contract",
+    "Model geometry is visual only; no automatic finance or planning metrics",
+    "GLB 2.0 embedded assets only; no Draco/Meshopt/KTX2 or playback of animations",
+    "2 MB per uploaded file, approx 3 MB per scenario, existing 8 MB study API limit"
+  ],
+  "status": "functional_tests_passed_visual_verification_blocked"
+}

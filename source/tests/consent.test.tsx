@@ -1,0 +1,4 @@
+import React from 'react';import {it,expect,vi,afterEach} from 'vitest';import {render,screen,cleanup} from '@testing-library/react';
+import PosteGridMap from '../src/components/PosteGridMap';import {initialStudy} from '../src/lib/types';
+afterEach(()=>{cleanup();vi.restoreAllMocks()});
+it('does not load map libraries or request sources before the human authorizes the view',()=>{const fetcher=vi.fn();vi.stubGlobal('fetch',fetcher);render(<PosteGridMap s={initialStudy().scenarios[0]} onPoints={vi.fn()} onMessage={vi.fn()} draw={false} onDrawEnd={vi.fn()}/>);expect(screen.getByRole('button',{name:'Autorizar esta visualização'})).toBeTruthy();expect(fetcher).not.toHaveBeenCalled();expect(document.querySelector('script[src*="maplibre"]')).toBeNull();expect(document.querySelector('link[href*="maplibre"]')).toBeNull()});

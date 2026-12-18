@@ -1,0 +1,93 @@
+{
+  "inputs": [
+    "517185.jpg",
+    "517181.jpg",
+    "517183.mp4",
+    "Vértice 1.2.0 ZIP"
+  ],
+  "capabilities": {
+    "typescript": true,
+    "vitest": true,
+    "production_build": true,
+    "php": false,
+    "webgl_browser": "blocked"
+  },
+  "screens": [
+    "Espelho 3D e interiores",
+    "Interior aberto",
+    "Planta da unidade"
+  ],
+  "evidence": [
+    {
+      "kind": "observado",
+      "source": "imagens e quadros do vídeo",
+      "finding": "unidades coloridas e planta aberta mobiliada"
+    },
+    {
+      "kind": "inferido",
+      "finding": "cores vinculadas à situação comercial"
+    },
+    {
+      "kind": "projetado",
+      "finding": "cinco estados explícitos; áreas e preços derivados do estudo; ambientes editáveis"
+    }
+  ],
+  "hypotheses": [
+    "Mobiliário e divisórias são representações conceituais."
+  ],
+  "changed_files": [
+    "source/src/lib/analysis-types.ts",
+    "source/src/lib/types.ts",
+    "source/src/lib/sales.ts",
+    "source/src/lib/simulation-model.ts",
+    "source/src/lib/model.ts",
+    "source/src/components/Scene3D.tsx",
+    "source/src/components/SalesSimulation.tsx",
+    "source/src/components/Studio.tsx",
+    "source/src/components/GuidedDrawing.tsx",
+    "source/src/components/WorkflowNavigation.tsx",
+    "source/src/style.css",
+    "private/schemas.php"
+  ],
+  "visual_comparisons": [],
+  "functional_tests": [
+    {
+      "suite": "Vitest",
+      "passed": 26,
+      "failed": 0
+    },
+    {
+      "suite": "TypeScript",
+      "status": "passed"
+    },
+    {
+      "suite": "PHP schema structural preservation",
+      "status": "passed"
+    },
+    {
+      "suite": "browser launch",
+      "status": "blocked"
+    }
+  ],
+  "iterations": [
+    "Implementação",
+    "Correção de flatten de unidades detectada por TypeScript",
+    "Regressão e testes específicos"
+  ],
+  "acceptance_criteria": [
+    "Unidades derivadas da geometria",
+    "Estados e preços isolados por torre/andar/unidade",
+    "Geração de ambientes sem sobrescrever desenhos",
+    "Respeito à leitura e consentimento existente"
+  ],
+  "residual_differences": [
+    "Mobiliário procedural e fachada conceitual; não fotorealista",
+    "Sem condomínio/CRM/contratos do aplicativo de referência"
+  ],
+  "limitations": [
+    "WebGL e layouts responsivos não capturados",
+    "PHP/MySQL não executado",
+    "VGV individual não altera o caixa existente"
+  ],
+  "status": "partially_verified"
+}

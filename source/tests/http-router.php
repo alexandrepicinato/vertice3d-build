@@ -1,0 +1,2 @@
+<?php
+$root=realpath(__DIR__.'/../..');$url=parse_url($_SERVER['REQUEST_URI'],PHP_URL_PATH);$path=rawurldecode($url);if(str_contains($path,'..')||preg_match('~^/(private|source|docs)(/|$)|/\.~',$path)){http_response_code(403);echo 'Forbidden';return true;}if(preg_match('~^/api/([^/]+)$~',$path,$m)){$_GET['route']=$m[1];require $root.'/api.php';return true;}if($path==='/'){$path='/index.php';}if(is_file($root.$path)&&str_ends_with($path,'.php')){require $root.$path;return true;}return false;

@@ -1,0 +1,19 @@
+import {z} from 'zod';
+const n=(min:number,max:number)=>z.number().finite().min(min).max(max);
+const date=z.string().max(10).refine(v=>!v||/^\d{4}-\d{2}-\d{2}$/.test(v)&&!Number.isNaN(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v,'Data inválida');
+const url=z.string().max(2000).refine(v=>!v||/^https?:\/\//i.test(v)&&URL.canParse(v),'Use uma URL HTTP ou HTTPS');
+export const cashflowSchema=z.object({startMonth:z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/),constructionStart:n(0,120).int(),constructionMonths:n(1,120).int(),constructionCurve:z.enum(['linear','s-curve']),salesStart:n(0,120).int(),salesMonths:n(1,120).int(),downPayment:n(0,100),handoverPercent:n(0,100),handoverMonth:n(0,240).int(),installmentMonths:n(1,120).int(),landStart:n(0,120).int(),landInstallments:n(1,120).int(),landExchange:n(0,80),discountAnnual:n(0,100),loanLimit:n(0,1e10),loanShare:n(0,100),loanMonthlyInterest:n(0,10),loanRepaymentMonth:n(0,300).int(),adjustments:z.array(z.object({id:z.string().max(80),month:n(0,360).int(),label:z.string().min(1).max(150),amount:n(-1e10,1e10)})).max(240)}).superRefine((v,c)=>{if(v.downPayment+v.handoverPercent>100)c.addIssue({code:'custom',message:'Entrada e repasse não podem superar 100%.'});if(v.loanLimit>0&&v.loanShare>0&&v.loanRepaymentMonth<v.constructionStart+v.constructionMonths-1)c.addIssue({code:'custom',message:'Liquidação do financiamento deve ocorrer no fim ou após a obra.'});});
+export type CashflowSettings=z.infer<typeof cashflowSchema>;
+export function defaultCashflow():CashflowSettings{return {startMonth:new Date().toISOString().slice(0,7),constructionStart:1,constructionMonths:24,constructionCurve:'s-curve',salesStart:1,salesMonths:24,downPayment:20,handoverPercent:60,handoverMonth:25,installmentMonths:24,landStart:0,landInstallments:1,landExchange:0,discountAnnual:12,loanLimit:0,loanShare:60,loanMonthlyInterest:1,loanRepaymentMonth:26,adjustments:[]};}
+export const ruleKeys=['front','side','rear','maxOccupancy','maxCA','minPermeable','maxHeight','maxFloors','parkingPerUnit','balconyComputable','garageComputable'] as const;
+const ruleSnapshot=z.object({value:z.union([z.number().finite(),z.boolean()]),document:z.string().max(300),url,article:z.string().max(200),effectiveFrom:date,effectiveTo:date,reviewedAt:date,reviewedBy:z.string().max(120),notes:z.string().max(2000),status:z.enum(['pending','checked'])});
+export const regulationSchema=z.object({municipality:z.string().max(150),zone:z.string().max(100),allowedUses:z.string().max(500),rules:z.array(ruleSnapshot.extend({key:z.enum(ruleKeys),history:z.array(ruleSnapshot).max(30).default([])})).max(11)});
+export type Regulation=z.infer<typeof regulationSchema>;export type Rule=Regulation['rules'][number];
+export const marketSchema=z.object({comparables:z.array(z.object({id:z.string().max(80),kind:z.enum(['sale','rent']),city:z.string().max(150),address:z.string().max(300),area:n(.1,1e8),price:n(0,1e12),date,url,notes:z.string().max(1000)})).max(150),costReference:z.object({uf:z.string().max(2),month:z.string().max(7),source:z.string().max(2000),notes:z.string().max(2000)})});
+export type Market=z.infer<typeof marketSchema>;
+export const visualSchema=z.object({altitude:n(-500,9000),facade:z.string().regex(/^#[0-9a-fA-F]{6}$/),glass:z.string().regex(/^#[0-9a-fA-F]{6}$/),slab:z.string().regex(/^#[0-9a-fA-F]{6}$/)});
+export const defaultVisual=()=>({altitude:0,facade:'#c8c5b7',glass:'#7eaaa5',slab:'#e9e2d4'});
+
+export const decisionSchema=z.object({conclusion:z.string().max(4000),risks:z.string().max(4000),reviewedBy:z.string().max(120),reviewedAt:date,status:z.enum(['draft','reviewed'])});
+
+export const salesSchema=z.object({units:z.array(z.object({towerId:z.string().min(1).max(80),floor:n(1,60).int(),unitId:z.string().min(1).max(100),status:z.enum(['unassigned','available','reserved','sold','blocked']),price:n(0,1e12).nullable(),notes:z.string().max(500)})).max(11520)});

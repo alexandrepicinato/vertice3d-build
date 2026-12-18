@@ -1,0 +1,37 @@
+{
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@testing-library/react": "16.3.0",
+    "@types/node": "22.19.19",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@types/three": "0.180.0",
+    "@vitejs/plugin-react": "4.7.0",
+    "jsdom": "26.1.0",
+    "jspdf": "3.0.4",
+    "lucide-react": "0.468.0",
+    "proj4": "2.19.10",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "three": "0.180.0",
+    "tsx": "4.20.6",
+    "typescript": "5.9.3",
+    "vite": "6.4.1",
+    "vitest": "3.2.4",
+    "zod": "3.25.76",
+    "esbuild": "0.25.12"
+  },
+  "name": "vertice-build-public-html",
+  "version": "1.6.0",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "build:motors": "esbuild src/motor/host.ts --bundle --minify --format=iife --outfile=../motor/host.js && esbuild src/motor/renderer.js --bundle --minify --format=iife --outfile=../motor/renderer.js",
+    "build": "npm run build:motors && vite build --config vite.portable.ts && node finalize.mjs",
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "fixtures": "node --import tsx tests/build-fixtures.ts"
+  }
+}

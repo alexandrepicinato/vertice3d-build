@@ -1,0 +1,146 @@
+{
+  "inputs": [
+    {
+      "name": "Vertice-v1.1.0-Brasil-public_html.zip",
+      "version": "1.1.0"
+    }
+  ],
+  "capabilities": {
+    "build": "Vite 8.0.13 / React 19.2.6",
+    "typecheck": true,
+    "ui_tests": "jsdom",
+    "php_tests": "WebAssembly CLI",
+    "pdf": "jsPDF + Poppler",
+    "production_database": false,
+    "webgl_browser_rendering": false
+  },
+  "screens": [
+    {
+      "name": "Menu único e navegação",
+      "layout": "projetado",
+      "behavior": "DOM validado"
+    },
+    {
+      "name": "Modelo detalhado no mapa",
+      "projection": "testada",
+      "gpu_rendering": "não verificado"
+    },
+    {
+      "name": "Fluxo mensal",
+      "math": "validado",
+      "behavior": "DOM validado"
+    },
+    {
+      "name": "Fontes urbanísticas, mercado e conclusão",
+      "behavior": "DOM validado"
+    }
+  ],
+  "evidence": [
+    {
+      "type": "observado",
+      "result": "19 testes em 5 arquivos aprovados"
+    },
+    {
+      "type": "observado",
+      "result": "Compatibilidade e preservação de dados novos em esquema PHP aprovadas"
+    },
+    {
+      "type": "observado",
+      "result": "PDF de 11 páginas gerado, renderizado e inspecionado"
+    },
+    {
+      "type": "observado",
+      "result": "Sem carregamento de motor/cartografia antes de autorização explícita no teste de DOM"
+    }
+  ],
+  "hypotheses": [
+    {
+      "type": "projetado",
+      "result": "Menu por etapas, busca de ferramenta e detalhes recolhidos para simplificar o fluxo"
+    }
+  ],
+  "changed_files": [
+    "private/core.php",
+    "private/schemas.php",
+    "source/src/components/BrazilWorkspace.tsx",
+    "source/src/components/CashflowWorkspace.tsx",
+    "source/src/components/ContextMaps.tsx",
+    "source/src/components/DecisionWorkspace.tsx",
+    "source/src/components/Feasibility.tsx",
+    "source/src/components/MarketWorkspace.tsx",
+    "source/src/components/ModelMapWorkspace.tsx",
+    "source/src/components/MunicipalWorkspace.tsx",
+    "source/src/components/PosteGridMap.tsx",
+    "source/src/components/ProjectMapDialog.tsx",
+    "source/src/components/RegulationWorkspace.tsx",
+    "source/src/components/Studio.tsx",
+    "source/src/components/WorkflowNavigation.tsx",
+    "source/src/lib/analysis-types.ts",
+    "source/src/lib/cashflow.ts",
+    "source/src/lib/detailed-map.ts",
+    "source/src/lib/market.ts",
+    "source/src/lib/model.ts",
+    "source/src/lib/regulation.ts",
+    "source/src/lib/report.ts",
+    "source/src/lib/types.ts",
+    "source/src/style.css"
+  ],
+  "visual_comparisons": [],
+  "functional_tests": [
+    {
+      "name": "TypeScript e build de produção",
+      "status": "aprovado"
+    },
+    {
+      "name": "19 testes de catálogo, caixa, transformação geográfica e DOM",
+      "status": "aprovado"
+    },
+    {
+      "name": "Regressão financeira, esquemas, filtros e novos campos PHP",
+      "status": "aprovado"
+    },
+    {
+      "name": "PDF integrado",
+      "status": "aprovado em amostra"
+    },
+    {
+      "name": "WebGL real / layout desktop-tablet-mobile",
+      "status": "bloqueado"
+    },
+    {
+      "name": "Persistência em MySQL/Apache da hospedagem",
+      "status": "não executado"
+    }
+  ],
+  "iterations": [
+    {
+      "result": "Correções de revisão documental, invalidação da conclusão, tratamento de TIR com períodos nulos e preservação de fontes externas autorizadas incorporadas"
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "name": "Ferramentas existentes acessíveis no menu único",
+      "status": "aprovado em DOM"
+    },
+    {
+      "name": "Fluxo nominal concilia orçamento estático sem juros ou permuta",
+      "status": "aprovado"
+    },
+    {
+      "name": "Modelo detalhado reutiliza buildModel e projeção UTM do estudo",
+      "status": "implementado; GPU não verificada"
+    },
+    {
+      "name": "Fontes com documento, vigência, responsável e histórico",
+      "status": "aprovado em testes isolados"
+    }
+  ],
+  "residual_differences": [],
+  "limitations": [
+    "Sem renderização real da camada MapLibre/Three.js ou capturas da aplicação no ambiente.",
+    "Sem teste completo na hospedagem com MySQL/MariaDB/Apache.",
+    "Topografia, tipologias gerais, pavimentos independentes, giro de veículos, simulação solar, normas automáticas e render IA não implementados.",
+    "Modelagem financeira mensal simplificada; sem inflação, indexação, tarifas ou juros capitalizados."
+  ],
+  "status": "implemented_with_isolated_validation_production_pending"
+}

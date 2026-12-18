@@ -1,0 +1,16 @@
+import * as THREE from 'three';
+import type {Scenario} from './types';
+import {projection,bounds} from './geometry';
+import {buildModel,disposeModel,defaultLayers} from './model';
+export function georeferenceMatrix(s:Scenario,Mercator:any){
+ const box=bounds(s.terrain.points),center={x:(box.minX+box.maxX)/2,y:(box.minY+box.maxY)/2},p=projection(s.terrain.origin),geo=p.toGeo(center),origin=Mercator.fromLngLat(geo,s.visual?.altitude??0),east=Mercator.fromLngLat(p.toGeo({x:center.x+1,y:center.y}),s.visual?.altitude??0),north=Mercator.fromLngLat(p.toGeo({x:center.x,y:center.y+1}),s.visual?.altitude??0),scale=origin.meterInMercatorCoordinateUnits();
+ // buildModel uses X=east, Y=up, Z=south, centered on the terrain bounding box.
+ // Derive the horizontal basis from the same UTM projection used by geometry.
+ return new THREE.Matrix4().set(east.x-origin.x,0,origin.x-north.x,origin.x,east.y-origin.y,0,origin.y-north.y,origin.y,0,scale,0,origin.z,0,0,0,1);
+}
+export function detailedMapLayer(initial:Scenario,Mercator:any,onError:(message:string)=>void){
+ let scenario=initial,model:THREE.Group|undefined,renderer:THREE.WebGLRenderer|undefined,map:any;const scene=new THREE.Scene(),camera=new THREE.Camera();let active=true,showBuilding=true;
+ const layer={id:'vertice-detailed-model',type:'custom',renderingMode:'3d',onAdd(m:any,gl:WebGLRenderingContext){map=m;try{renderer=new THREE.WebGLRenderer({canvas:m.getCanvas(),context:gl,antialias:true});renderer.autoClear=false;renderer.localClippingEnabled=true;scene.add(new THREE.HemisphereLight('#fff9ee','#a0a399',2.7));const sun=new THREE.DirectionalLight('#fff3dc',3.4);sun.position.set(-60,110,40);scene.add(sun);rebuild()}catch(e){onError('Modelo detalhado indisponível. Use a volumetria simplificada. '+(e as Error).message)}},render(_gl:WebGLRenderingContext,args:any){if(!renderer||!model||!active)return;try{const matrix=args?.defaultProjectionData?.mainMatrix??args?.modelViewProjectionMatrix??args;if(!matrix||matrix.length!==16)throw Error('Projeção do mapa incompatível.');camera.projectionMatrix.fromArray(Array.from(matrix) as number[]).multiply(georeferenceMatrix(scenario,Mercator));camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();renderer.resetState();renderer.setViewport(0,0,map.getCanvas().width,map.getCanvas().height);renderer.render(scene,camera);renderer.resetState()}catch(e){active=false;onError('Falha no modelo detalhado: '+(e as Error).message)}},onRemove(){if(model){scene.remove(model);disposeModel(model);model=undefined}renderer?.dispose();renderer=undefined;}};
+ function rebuild(){if(model){scene.remove(model);disposeModel(model)}model=buildModel(scenario,{...defaultLayers,terrain:false,envelope:false});model.userData.onModelsReady=()=>map?.triggerRepaint();model.userData.onModelsError=onError;for(const child of model.children)child.visible=showBuilding||child.name==='map-extra-models';scene.add(model)}
+ return {layer,update(s:Scenario,show:boolean,extrude=true){showBuilding=show;if(scenario!==s){scenario=s;if(renderer)rebuild()}if(model)for(const child of model.children)child.visible=show||child.name==='map-extra-models';active=extrude;map?.triggerRepaint()},capture(){return renderer?.domElement.toDataURL('image/png')??null}};
+}

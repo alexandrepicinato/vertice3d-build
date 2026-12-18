@@ -1,0 +1,254 @@
+[
+  {
+    "id": "lajeado-grande",
+    "name": "Lajeado Grande",
+    "ibge": "4209458",
+    "center": [
+      -52.54565,
+      -26.847099999999998
+    ],
+    "extent": [
+      [
+        -52.6208,
+        -26.8933
+      ],
+      [
+        -52.4705,
+        -26.8009
+      ]
+    ],
+    "source": "https://servicodados.ibge.gov.br/api/v3/malhas/municipios/4209458?formato=application/vnd.geo%2Bjson&qualidade=maxima",
+    "checkedAt": "2026-10-16"
+  },
+  {
+    "id": "xanxere",
+    "name": "Xanxerê",
+    "ibge": "4219507",
+    "center": [
+      -52.4149,
+      -26.8806
+    ],
+    "extent": [
+      [
+        -52.5348,
+        -27.0122
+      ],
+      [
+        -52.295,
+        -26.749
+      ]
+    ],
+    "source": "https://servicodados.ibge.gov.br/api/v3/malhas/municipios/4219507?formato=application/vnd.geo%2Bjson&qualidade=maxima",
+    "checkedAt": "2026-10-16"
+  },
+  {
+    "id": "cordilheira-alta",
+    "name": "Cordilheira Alta",
+    "ibge": "4204350",
+    "center": [
+      -52.65075,
+      -26.978749999999998
+    ],
+    "extent": [
+      [
+        -52.7168,
+        -27.0355
+      ],
+      [
+        -52.5847,
+        -26.922
+      ]
+    ],
+    "source": "https://servicodados.ibge.gov.br/api/v3/malhas/municipios/4204350?formato=application/vnd.geo%2Bjson&qualidade=maxima",
+    "checkedAt": "2026-10-16"
+  },
+  {
+    "id": "guatambu",
+    "name": "Guatambú",
+    "ibge": "4206652",
+    "center": [
+      -52.78255,
+      -27.1113
+    ],
+    "extent": [
+      [
+        -52.8588,
+        -27.2115
+      ],
+      [
+        -52.7063,
+        -27.0111
+      ]
+    ],
+    "source": "https://servicodados.ibge.gov.br/api/v3/malhas/municipios/4206652?formato=application/vnd.geo%2Bjson&qualidade=maxima",
+    "checkedAt": "2026-10-16"
+  },
+  {
+    "id": "coronel-freitas",
+    "name": "Coronel Freitas",
+    "ibge": "4204400",
+    "center": [
+      -52.737899999999996,
+      -26.8804
+    ],
+    "extent": [
+      [
+        -52.8609,
+        -26.9735
+      ],
+      [
+        -52.6149,
+        -26.7873
+      ]
+    ],
+    "source": "https://servicodados.ibge.gov.br/api/v3/malhas/municipios/4204400?formato=application/vnd.geo%2Bjson&qualidade=maxima",
+    "checkedAt": "2026-10-16"
+  },
+  {
+    "id": "nova-itaberaba",
+    "name": "Nova Itaberaba",
+    "ibge": "4211454",
+    "center": [
+      -52.83945,
+      -26.95945
+    ],
+    "extent": [
+      [
+        -52.9212,
+        -27.0185
+      ],
+      [
+        -52.7577,
+        -26.9004
+      ]
+    ],
+    "source": "https://servicodados.ibge.gov.br/api/v3/malhas/municipios/4211454?formato=application/vnd.geo%2Bjson&qualidade=maxima",
+    "checkedAt": "2026-10-16"
+  },
+  {
+    "id": "nova-erechim",
+    "name": "Nova Erechim",
+    "ibge": "4211405",
+    "center": [
+      -52.897999999999996,
+      -26.91345
+    ],
+    "extent": [
+      [
+        -52.9507,
+        -26.977
+      ],
+      [
+        -52.8453,
+        -26.8499
+      ]
+    ],
+    "source": "https://servicodados.ibge.gov.br/api/v3/malhas/municipios/4211405?formato=application/vnd.geo%2Bjson&qualidade=maxima",
+    "checkedAt": "2026-10-16"
+  },
+  {
+    "id": "aguas-de-chapeco",
+    "name": "Águas de Chapecó",
+    "ibge": "4200507",
+    "center": [
+      -52.97085,
+      -27.05305
+    ],
+    "extent": [
+      [
+        -53.045,
+        -27.1595
+      ],
+      [
+        -52.8967,
+        -26.9466
+      ]
+    ],
+    "source": "https://servicodados.ibge.gov.br/api/v3/malhas/municipios/4200507?formato=application/vnd.geo%2Bjson&qualidade=maxima",
+    "checkedAt": "2026-10-16"
+  },
+  {
+    "id": "caxambu-do-sul",
+    "name": "Caxambu do Sul",
+    "ibge": "4204103",
+    "center": [
+      -52.919250000000005,
+      -27.151600000000002
+    ],
+    "extent": [
+      [
+        -53.0026,
+        -27.2215
+      ],
+      [
+        -52.8359,
+        -27.0817
+      ]
+    ],
+    "source": "https://servicodados.ibge.gov.br/api/v3/malhas/municipios/4204103?formato=application/vnd.geo%2Bjson&qualidade=maxima",
+    "checkedAt": "2026-10-16"
+  },
+  {
+    "id": "planalto-alegre",
+    "name": "Planalto Alegre",
+    "ibge": "4213153",
+    "center": [
+      -52.867149999999995,
+      -27.04305
+    ],
+    "extent": [
+      [
+        -52.9052,
+        -27.1125
+      ],
+      [
+        -52.8291,
+        -26.9736
+      ]
+    ],
+    "source": "https://servicodados.ibge.gov.br/api/v3/malhas/municipios/4213153?formato=application/vnd.geo%2Bjson&qualidade=maxima",
+    "checkedAt": "2026-10-16"
+  },
+  {
+    "id": "pinhalzinho",
+    "name": "Pinhalzinho",
+    "ibge": "4212908",
+    "center": [
+      -52.976749999999996,
+      -26.8199
+    ],
+    "extent": [
+      [
+        -53.0531,
+        -26.8873
+      ],
+      [
+        -52.9004,
+        -26.7525
+      ]
+    ],
+    "source": "https://servicodados.ibge.gov.br/api/v3/malhas/municipios/4212908?formato=application/vnd.geo%2Bjson&qualidade=maxima",
+    "checkedAt": "2026-10-16"
+  },
+  {
+    "id": "sao-carlos",
+    "name": "São Carlos",
+    "ibge": "4216008",
+    "center": [
+      -53.029650000000004,
+      -27.0317
+    ],
+    "extent": [
+      [
+        -53.1132,
+        -27.1078
+      ],
+      [
+        -52.9461,
+        -26.9556
+      ]
+    ],
+    "source": "https://servicodados.ibge.gov.br/api/v3/malhas/municipios/4216008?formato=application/vnd.geo%2Bjson&qualidade=maxima",
+    "checkedAt": "2026-10-16"
+  }
+]

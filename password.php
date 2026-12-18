@@ -1,0 +1,5 @@
+<?php
+require __DIR__.'/private/core.php';require __DIR__.'/private/web.php';
+try{$u=user();}catch(Throwable){header('Location: login.php');exit;}$error='';$ok=false;
+try{if($_SERVER['REQUEST_METHOD']==='POST'){csrf();rate('password:'.$u['id'],10,900);$hash=query('SELECT password FROM vx_users WHERE id=?',[$u['id']])->fetchColumn();if(!password_verify($_POST['current']??'',$hash))fail(400,'Senha atual inválida.');$next=passwordValue($_POST['password']??null);$newHash=password_hash($next,PASSWORD_DEFAULT);query('UPDATE vx_users SET password=? WHERE id=?',[$newHash,$u['id']]);$_SESSION['auth_hash']=hash('sha256',$newHash);session_regenerate_id(true);$_SESSION['csrf']=bin2hex(random_bytes(32));$ok=true;}}catch(Throwable $e){$error=$e instanceof ApiError?$e->getMessage():'Não foi possível alterar a senha.';}
+pageStart('Alterar senha');if($error)echo '<p class="error">'.h($error).'</p>';if($ok)echo '<p class="ok">Senha alterada.</p>';echo '<form method="post">';csrfField();field('current','Senha atual','password');field('password','Nova senha','password');echo '<button>Salvar nova senha</button></form><a href="./">Voltar</a>';pageEnd();

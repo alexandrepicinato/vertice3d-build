@@ -1,0 +1,25 @@
+
+ RUN  v3.2.4 /workspace/scratch/3e375f3cad64/app/source
+
+ ✓ tests/motor-host.test.ts (3 tests) 2974ms
+   ✓ preserves rejected edits for backup and reports the failure  2390ms
+ ✓ tests/national.test.tsx (5 tests) 1359ms
+   ✓ starts without requests, opens the chosen city, tolerates IBGE failure and seeds the opportunity  365ms
+   ✓ queries all pages with UF and text filters and submits the seeded city without invented coordinates  470ms
+ ✓ tests/studio.test.tsx (1 test) 1037ms
+   ✓ navigates the integrated studio and invalidates final review after changing financial premises  1036ms
+ ✓ tests/sales-ui.test.tsx (2 tests) 540ms
+   ✓ updates status, filters the mirror, opens rooms and keeps unit-specific data across tower/floor selection  364ms
+ ✓ tests/workflow.test.tsx (4 tests) 386ms
+ ✓ tests/project-studio-dom.test.ts (3 tests) 439ms
+   ✓ runs copied questionnaire, rooms, furniture and L footprint through host save  303ms
+ ✓ tests/consent.test.tsx (1 test) 129ms
+ ✓ tests/sales.test.ts (5 tests) 73ms
+ ✓ tests/project-studio.test.ts (6 tests) 46ms
+ ✓ tests/analysis.test.ts (8 tests) 38ms
+
+ Test Files  10 passed (10)
+      Tests  38 passed (38)
+   Start at  13:33:44
+   Duration  31.87s (transform 3.93s, setup 0ms, collect 9.93s, tests 7.02s, environment 9.01s, prepare 3.24s)
+

@@ -1,0 +1,13 @@
+{
+  "version": "0.7.0",
+  "source": "https://github.com/storytold/cadcraft",
+  "release": "https://github.com/storytold/cadcraft/releases/tag/v0.7.0",
+  "archiveSHA256": "47df17081e31bc25ab586ba88156dc25e07962364c73513004b9c6113b575be7",
+  "hostProtocol": [
+    "cadcraft:ready",
+    "cadcraft:open",
+    "cadcraft:save",
+    "cadcraft:dirty",
+    "cadcraft:failed"
+  ]
+}

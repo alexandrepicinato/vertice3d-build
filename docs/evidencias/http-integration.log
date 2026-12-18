@@ -1,0 +1,8 @@
+PASS installer in subdirectory; reinstallation blocked
+PASS authentication, CSRF, validation, revisions, viewer and tenant isolation
+PASS independent motor save/apply, topology validation and concurrent edits
+PASS planning persistence and private validated document upload/download
+PASS additive update, audit, logout/login and persistence
+PASS upgrade: base schema 1.4 populated, passwords/companies/studies/history/CRM preserved byte for byte; migration twice; one checksum record.
+ALL PASS: 58 HTTP assertions, PHP 8.4 / MariaDB 11.8.6
+Runtime evidence: /tmp/vertice-qa-rh6wjhow

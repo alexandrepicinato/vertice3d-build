@@ -1,0 +1,147 @@
+{
+  "inputs": [
+    {
+      "type": "zip",
+      "name": "Vertice-v1.0.0-public_html(1)(1)(1).zip",
+      "version": "1.0.0"
+    }
+  ],
+  "capabilities": {
+    "build": "Vite 8.0.13 / React 19.2.6",
+    "typecheck": true,
+    "php": "PHP WebAssembly CLI",
+    "dom": "jsdom",
+    "browser_rendering": "blocked",
+    "production_mysql": "unavailable"
+  },
+  "screens": [
+    {
+      "route": "Explorar Brasil",
+      "layout": "projetado",
+      "visual_verification": "bloqueado"
+    },
+    {
+      "route": "Mapa municipal",
+      "layout": "projetado",
+      "functional_verification": "DOM mock / backend mock"
+    },
+    {
+      "route": "Oportunidades",
+      "functional_verification": "DOM mock"
+    }
+  ],
+  "evidence": [
+    {
+      "type": "observado",
+      "source": "https://www.ibge.gov.br/explica/codigos-dos-municipios.php",
+      "result": "5.571 códigos conferidos integralmente; nomes atualizados"
+    },
+    {
+      "type": "observado",
+      "source": "OpenStreetMap tile 0/0/0",
+      "result": "PNG 256x256 via HTTPS"
+    }
+  ],
+  "hypotheses": [
+    {
+      "type": "projetado",
+      "description": "Uma entrada nacional com filtros progressivos e detalhes recolhidos reduz a quantidade inicial de controles."
+    }
+  ],
+  "changed_files": [
+    "ATUALIZAR-1.1.0.md",
+    "LEIA-ME.md",
+    "VALIDACAO.md",
+    "api.php",
+    "app.html",
+    "data/BRASIL-FONTES.md",
+    "data/LICENCA-MUNICIPIOS.txt",
+    "private/brasil-codigos.json",
+    "private/opportunity-search.php",
+    "private/proxy.php",
+    "private/schemas.php",
+    "private/territory.php",
+    "source/DESENVOLVIMENTO.md",
+    "source/package.json",
+    "source/src/components/BrazilCityPicker.tsx",
+    "source/src/components/BrazilWorkspace.tsx",
+    "source/src/components/ContextMaps.tsx",
+    "source/src/components/PosteGridMap.tsx",
+    "source/src/components/Prospecting.tsx",
+    "source/src/components/RegionalCityWorkspace.tsx",
+    "source/src/components/Studio.tsx",
+    "source/src/data/brasil-estados.json",
+    "source/src/data/brasil-municipios.json",
+    "source/src/lib/brasil.ts",
+    "source/src/lib/types.ts",
+    "source/src/style.css",
+    "source/tests/national-backend.php",
+    "source/tests/national.test.tsx",
+    "source/tests/territory.php",
+    "source/tsconfig.json",
+    "source/vitest.config.ts"
+  ],
+  "visual_comparisons": [],
+  "functional_tests": [
+    {
+      "name": "TypeScript application graph",
+      "status": "aprovado"
+    },
+    {
+      "name": "Production build",
+      "status": "aprovado"
+    },
+    {
+      "name": "National DOM scenarios (5)",
+      "status": "aprovado"
+    },
+    {
+      "name": "Existing PHP domain regression",
+      "status": "aprovado"
+    },
+    {
+      "name": "PHP SQL filters and map schema compatibility",
+      "status": "aprovado"
+    },
+    {
+      "name": "PHP territorial service with mocked IBGE",
+      "status": "aprovado"
+    },
+    {
+      "name": "Visual browser rendering",
+      "status": "bloqueado"
+    },
+    {
+      "name": "MySQL/Apache complete flow",
+      "status": "não executado"
+    }
+  ],
+  "iterations": [
+    {
+      "reason": "verificação TypeScript, fluxos nacionais e testes PHP",
+      "result": "correções incorporadas ao pacote final"
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "name": "27 UFs e catálogo nacional pesquisável",
+      "status": "aprovado"
+    },
+    {
+      "name": "cadastro com cidade e UF e filtros antes da paginação",
+      "status": "aprovado em testes isolados"
+    },
+    {
+      "name": "interface visual em desktop/tablet/mobile",
+      "status": "não verificado"
+    }
+  ],
+  "residual_differences": [],
+  "limitations": [
+    "Sem capturas: Chromium bloqueado por restrição de socket.",
+    "Sem teste completo na hospedagem MySQL/Apache.",
+    "Malhas IBGE testadas com respostas simuladas; fonte real indisponível no ambiente.",
+    "Sem aquisição automática de leads ou cadastro/legislação municipal nacional."
+  ],
+  "status": "functional_tests_passed_visual_not_verified"
+}

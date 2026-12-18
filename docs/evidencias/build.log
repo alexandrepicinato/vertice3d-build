@@ -1,0 +1,43 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> vertice-build-public-html@1.5.0 build
+> npm run build:motors && vite build --config vite.portable.ts && node finalize.mjs
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> vertice-build-public-html@1.5.0 build:motors
+> esbuild src/motor/host.ts --bundle --minify --format=iife --outfile=../motor/host.js && esbuild src/motor/renderer.js --bundle --minify --format=iife --outfile=../motor/renderer.js
+
+
+  ../motor/host.js  192.3kb
+
+⚡ Done in 80ms
+
+  ../motor/renderer.js  545.9kb
+
+⚡ Done in 208ms
+
+(!) build.outDir must not be the same directory of root or a parent directory of root as this could cause Vite to overwriting source files with build outputs.
+
+vite v6.4.1 building for production...
+transforming...
+✓ 1996 modules transformed.
+rendering chunks...
+computing gzip size...
+../../index.html                                 0.41 kB │ gzip:   0.31 kB
+../../.vite/manifest.json                        2.17 kB │ gzip:   0.47 kB
+../../assets/calculation.worker-Dl9BaPJX.js    135.16 kB
+../../assets/index-DGWzA-nP.css                 88.85 kB │ gzip:  16.41 kB
+../../assets/report-MvT6NdWG.js                 14.43 kB │ gzip:   6.34 kB
+../../assets/purify.es-CAi2OJFm.js              30.47 kB │ gzip:  11.73 kB
+../../assets/GLTFExporter-CZv1AdNO.js           35.25 kB │ gzip:  10.52 kB
+../../assets/index.es-DlIYoGx7.js              159.97 kB │ gzip:  53.62 kB
+../../assets/html2canvas.esm-QH1iLAAe.js       202.38 kB │ gzip:  48.04 kB
+../../assets/jspdf.es.min-a76zaDNK.js          388.51 kB │ gzip: 127.49 kB
+../../assets/index-CM7QT40Q.js               1,746.80 kB │ gzip: 477.10 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 7.17s
